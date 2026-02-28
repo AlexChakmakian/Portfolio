@@ -83,6 +83,8 @@
 
 .experienceTwo .latech-logo {
   width: 70px;
+  height: 100px;
+  object-fit: contain;
 }
 
 .experienceTwo .iconText {
@@ -160,6 +162,8 @@
   }
   
   .experienceTwo .latech-logo {
-    height: 70px; /* Override height for consistent sizing on desktop */
+    height: 100px;
+    width: 70px;
+    object-fit: contain;
   }
 }
