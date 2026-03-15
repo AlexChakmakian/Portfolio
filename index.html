@@ -35,10 +35,10 @@
     <link rel="stylesheet" href="css/normalize.css" />
     <link rel="stylesheet" href="css/main.css" />
     <link rel="stylesheet" href="css/projects.css" />
-    <link rel="stylesheet" href="css/experience.css" />
     <link rel="stylesheet" href="css/achievementsEducation.css" />
     <link rel="stylesheet" href="css/skills.css" />
     <link rel="stylesheet" href="css/experienceTwo.css" />
+    <link rel="stylesheet" href="css/home-revamp.css" />
     <link rel="icon" href="favicon.png"/>
     
     <!-- Schema.org structured data -->
@@ -97,13 +97,29 @@
         </li>
       </ul>
     </nav>
+    <button
+      id="theme-toggle"
+      class="theme-toggle"
+      type="button"
+      aria-label="Toggle dark mode"
+      title="Toggle dark mode"
+    >
+      <span id="theme-toggle-icon" aria-hidden="true">🌙</span>
+    </button>
 
     <header class="topBack">
-      <div id="particles-js" aria-hidden="true"></div>
+      <div class="hero-aurora" aria-hidden="true">
+        <div class="hero-aurora-blob"></div>
+        <div class="hero-aurora-blob"></div>
+        <div class="hero-aurora-blob"></div>
+      </div>
+      <canvas id="hero-dot-canvas" aria-hidden="true"></canvas>
       <h1 class="myname" data-aos="fade-up">
         Hello, I'm <span>Alexander</span>
-      </h1>      <p class="myDescription" data-aos="fade-up">
-        I'm a Computer Science graduate from CSUN currently working at <span id="job">Sun World</span><br>
+      </h1>
+      <p class="myDescription" data-aos="fade-up">
+        I'm a CS graduate from CSUN,<br>
+        currently working at <span id="job">Sun World Int.</span><br>
         View my <span id="typed-description"></span>
       </p>
     </header>
@@ -305,7 +321,14 @@
             <span class="iconText">Sun World</span>
           </li>
           <li>
-            <img class="iconifySkills" src="images/Amazon-Logo.png" alt="Amazon Logo" />
+            <img
+              id="amazon-logo"
+              class="iconifySkills"
+              src="images/Amazon_logo_light_mode.svg.png"
+              data-light-src="images/Amazon_logo_light_mode.svg.png"
+              data-dark-src="images/Amazon-Logo.png"
+              alt="Amazon Logo"
+            />
             <span class="iconText">Amazon</span>
           </li>
           <li>
@@ -384,67 +407,6 @@
               <span class="iconify iconifySkills" data-icon="logos:mysql"></span>
               <span class="iconText">MySQL</span>
             </div>
-            <!-- Duplicate for seamless loop -->
-            <div class="skill-item">
-              <span class="iconify iconifySkills" data-icon="logos:java"></span>
-              <span class="iconText">Java</span>
-            </div>
-            <div class="skill-item">
-              <span class="iconify iconifySkills" data-icon="vscode-icons:file-type-python"></span>
-              <span class="iconText">Python</span>
-            </div>
-            <div class="skill-item">
-              <span class="iconify iconifySkills" data-icon="logos:react"></span>
-              <span class="iconText">React</span>
-            </div>
-            <div class="skill-item">
-              <span class="iconify iconifySkills" data-icon="devicon:javascript"></span>
-              <span class="iconText">JavaScript</span>
-            </div>
-            <div class="skill-item">
-              <span class="iconify iconifySkills" data-icon="vscode-icons:file-type-typescript-official"></span>
-              <span class="iconText">TypeScript</span>
-            </div>
-            <div class="skill-item">
-              <span class="iconify iconifySkills" data-icon="logos:aws"></span>
-              <span class="iconText">AWS</span>
-            </div>
-            <div class="skill-item">
-              <span class="iconify iconifySkills" data-icon="vscode-icons:file-type-firebase"></span>
-              <span class="iconText">Firebase</span>
-            </div>
-            <div class="skill-item">
-              <span class="iconify iconifySkills" data-icon="simple-icons:supabase"></span>
-              <span class="iconText">Supabase</span>
-            </div>
-            <div class="skill-item">
-              <span class="iconify iconifySkills" data-icon="line-md:github-loop"></span>
-              <span class="iconText">GitHub</span>
-            </div>
-            <div class="skill-item">
-              <span class="iconify iconifySkills" data-icon="vscode-icons:file-type-swift"></span>
-              <span class="iconText">Swift</span>
-            </div>
-            <div class="skill-item">
-              <span class="iconify iconifySkills" data-icon="logos:jira"></span>
-              <span class="iconText">Jira</span>
-            </div>
-            <div class="skill-item">
-              <span class="iconify iconifySkills" data-icon="logos:figma"></span>
-              <span class="iconText">Figma</span>
-            </div>
-            <div class="skill-item">
-              <span class="iconify iconifySkills" data-icon="vscode-icons:file-type-html"></span>
-              <span class="iconText">HTML</span>
-            </div>
-            <div class="skill-item">
-              <span class="iconify iconifySkills" data-icon="vscode-icons:file-type-css"></span>
-              <span class="iconText">CSS</span>
-            </div>
-            <div class="skill-item">
-              <span class="iconify iconifySkills" data-icon="logos:mysql"></span>
-              <span class="iconText">MySQL</span>
-            </div>
           </div>
         </div>
       </section>
@@ -454,47 +416,54 @@
         <!-- ACTIVITIES SECTION -->
         <section class="education" id="activities">
           <h2 data-aos="fade-in">My <span>Activities</span></h2>
-          <div class="educationCard" data-aos="fade-up">
-            <img class="arcspic centered-logo" src="images/arcs_logo.png" alt="NASA ARCS Logo">
-            <ul class="educationInfo">
-              <p class="accomplishmentTitle">NASA ARCS @ CSUN🚀</p>
-              <p class="accomplishmentTagline">Associate</p>
-              <li>Improved development workflow by configuring Python argument parsing for the NASA ARCS rover system in Linux</li>
-              <li>Co-developed the showcase site for the ARCS CoHORT project, sponsored by NASA and JPL</li>
-            </ul>
-            <a href="https://csun-arcs.github.io/arcs_cohort/" target="_blank" rel="noopener" aria-label="NASA ARCS Project Page">
-              <button class="codeButton">
-                View
-              </button>
-            </a>
+
+          <div class="edu-card" data-aos="fade-up">
+            <img class="edu-card-logo" src="images/arcs_logo.png" alt="NASA ARCS Logo">
+            <div class="edu-card-body">
+              <h3 class="edu-card-title">NASA ARCS @ CSUN</h3>
+              <span class="edu-card-role">Associate</span>
+              <ul class="edu-card-list">
+                <li>Configured Python argument parsing for the NASA ARCS rover system in Linux</li>
+                <li>Co-developed the showcase site for the ARCS CoHORT project, sponsored by NASA and JPL</li>
+              </ul>
+              <a class="edu-card-link" href="https://csun-arcs.github.io/arcs_cohort/" target="_blank" rel="noopener">View Project &rarr;</a>
+            </div>
           </div>
 
-          <div class="educationCard" data-aos="fade-up">
-            <img class="arcspic centered-logo" src="images/codepath.png" alt="CodePath Logo">
-            <ul class="educationInfo">
-              <p class="accomplishmentTitle">CodePath x SHEIN Technical Prep💻</p>
-              <p class="accomplishmentTagline">Student</p>
-              <li>Completed CodePath's Advanced Technical Interview Prep course; attended workshops with Shein engineers</li>
-            </ul>
-            <a href="https://www.linkedin.com/in/alexanderchakmakian/overlay/1746636385418/single-media-viewer/?profileId=ACoAAC0KlX0BXpega8yxSyEX7IF1IJWNH8OhK3w" target="_blank" rel="noopener" aria-label="CodePath Organization Website">
-              <button class="codeButton">
-                View
-              </button>
-            </a>
+          <div class="edu-card" data-aos="fade-up">
+            <img class="edu-card-logo" src="images/codepath.png" alt="CodePath Logo">
+            <div class="edu-card-body">
+              <h3 class="edu-card-title">CodePath x SHEIN Technical Prep</h3>
+              <span class="edu-card-role">Student</span>
+              <ul class="edu-card-list">
+                <li>Completed CodePath's Advanced Technical Interview Prep course; attended workshops with SHEIN engineers</li>
+              </ul>
+              <a class="edu-card-link" href="https://www.linkedin.com/in/alexanderchakmakian/overlay/1746636385418/single-media-viewer/?profileId=ACoAAC0KlX0BXpega8yxSyEX7IF1IJWNH8OhK3w" target="_blank" rel="noopener">View Certificate &rarr;</a>
+            </div>
           </div>
         </section>
 
         <!-- EDUCATION SECTION -->
         <section class="education" id="education">
           <h2 data-aos="fade-in">My <span>Education</span></h2>
-          <div class="educationCard" data-aos="fade-up">
-            <img class="schoolPic" src="images/CSUNLogo.png" alt="California State University, Northridge Logo">
-            <ul class="educationInfo">
-              <p>California State University Northridge</p>
-              <p>GPA: 3.75 / 4.00</p>
-              <li>Bachelor of Science in Computer Science</li>
-              <li>Honors & Dean's List</li>
-            </ul>
+
+          <div class="edu-card" data-aos="fade-up">
+            <img class="edu-card-logo" src="images/CSUNLogo.png" alt="California State University, Northridge Logo">
+            <div class="edu-card-body">
+              <h3 class="edu-card-title">California State University, Northridge</h3>
+              <span class="edu-card-role">B.S. Computer Science &middot; GPA 3.75</span>
+              <ul class="edu-card-list">
+                <li>Honors &amp; Dean's List</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="senior-project-card" data-aos="fade-up">
+            <img src="images/csun_senior_project.jpg" alt="CSUN Senior Design Project Showcase">
+            <div class="senior-project-caption">
+              <span class="senior-project-badge">&#127942; Won Top Senior Design Project</span>
+              <p>Smart Pantry &mdash; selected as the best senior design project at CSUN's annual showcase</p>
+            </div>
           </div>
         </section>
       </div>
@@ -575,11 +544,8 @@
         once: true
       });
     </script>
-    <script src="scripts/particles.js"></script>
+    <script src="scripts/hero-bg.js"></script>
     <script src="scripts/app.js"></script>
-    <script>
-      document.getElementsByClassName('videoplayers').play();
-    </script>
     
     <!-- Typed Text Effect in Header -->
     <script>

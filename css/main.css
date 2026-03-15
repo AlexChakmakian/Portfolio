@@ -30,37 +30,6 @@ body {
   overflow-x: hidden;
 }
 
-#particles-js {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  background: transparent;
-}
-
-/* Navigation */
-
-.topBack {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 60vh;
-  text-align: center;
-  background: radial-gradient(ellipse at 50% 30%, #2d3a7b 0%, #151a2b 60%, #000 100%);
-  color: white;
-  position: relative;
-  overflow: hidden;
-  padding-top: 10rem;
-  padding-bottom: 8rem;
-}
-
-.topBack > *:not(#particles-js) {
-  position: relative;
-  z-index: 1;
-}
 /* Hero Section */
 .topBack {
   display: flex;
@@ -75,35 +44,6 @@ body {
   overflow: hidden;
   padding-top: 10rem;
   padding-bottom: 8rem;
-}
-
-.topBack > *:not(#particles-js) {
-  position: relative;
-  z-index: 1;
-}
-
-.topBack:after {
-  display: none;
-}
-
-.header-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto;
-  width: 100%;
-  padding-top: 20px;
-}
-
-.myname {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(4rem, 8vw, 7rem);
-  font-weight: 800;
-  margin: 0 0 2rem 0;
-  letter-spacing: -0.03em;
-  color: #fff;
-  text-shadow: none;
 }
 
 .myname span {
@@ -138,16 +78,6 @@ body {
 .contactMe {
   padding-top: 0 !important;
   background: transparent;
-}
-
-.contactMe h2 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(3rem, 4vw, 4.8rem);
-  font-weight: 700;
-  text-align: center;
-  margin-bottom: 4rem;
-  color: #000000;
-  position: relative;
 }
 
 /* Character Animation */
@@ -230,55 +160,6 @@ body {
     opacity: 0;
     transform: translateX(60px) scale(0.4) rotate(10deg);
   }
-}
-
-.contactCards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 3rem;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.card {
-  background: var(--surface-primary);
-  border-radius: 1.6rem;
-  padding: 3rem;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  transition: var(--transition);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  border: 1px solid var(--border-color);
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-}
-
-.card-icon {
-  margin-bottom: 2rem;
-}
-
-.card-icon .iconify {
-  font-size: 4rem;
-  color: var(--accent-color);
-}
-
-.card-content h3 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 2rem;
-  font-weight: 600;
-  margin-bottom: 1rem;
-  color: var(--text-primary);
-}
-
-.card-content p {
-  font-size: 1.6rem;
-  color: var(--text-secondary);
-  margin: 0;
 }
 
 /* Footer */
@@ -415,11 +296,6 @@ body {
   100% { opacity: 1; }
 }
 
-html {
-  font-size: 62.5%;
-  scroll-behavior: smooth;
-}
-
 body {
   background-color: white;
   font-family: 'Inter', Arial, Helvetica, sans-serif;
@@ -429,16 +305,6 @@ body {
   padding: 0;
 }
 
-#particles-js {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  background: none;
-}
-
 /* MOBILE VIEW */
 
 .myDescription {
@@ -446,29 +312,6 @@ body {
   width: 80%;
   line-height: 2;
   font-size: clamp(0.5rem, 3vw, 2rem);
-}
-
-/* Improved mobile navigation - fixing LinkedIn and GitHub centering */
-@media screen and (max-width: 768px) {
-  nav ul {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    padding: 0;
-    margin: 0;
-  }
-  
-  nav li {
-    padding: 0 10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-  
-  .myLinks {
-    text-align: center;
-    font-size: 1.6rem;
-  }
 }
 
 .topArrow {
@@ -492,14 +335,6 @@ body {
   color: #fff;
   transform-origin: center;
   transform: scale(1.5) !important; /* Adjusted scale */
-}
-
-li .fa-brands {
-  font-size: 2rem;
-}
-
-li .fa-solid {
-  font-size: 2rem;
 }
 
 button .iconify {
@@ -605,13 +440,6 @@ li {
   transform-origin: bottom left;
 }
 
-.hrLine {
-  margin: auto;
-  margin-top: 2rem;
-  width: 80%;
-  height: 0.2rem;
-  background-color: #0d1117;
-}
 .iconText {
   font-size: 1.5rem;
   margin-top: 1rem;
@@ -703,40 +531,8 @@ li {
   color: var(--accent-color);
 }
 
-.accentColor {
-  color: var(--accent-color);
-}
-
 .contactMe a {
   color: var(--accent-color);
-}
-
-form {
-  padding: 1rem 0 1rem 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: auto;
-  width: 90%;
-  margin-top: 3rem;
-  margin-bottom: 5rem;
-  box-shadow: 0px 0px 10px 1px #e3e3e3;
-  border-radius: 0.25rem;
-  font-size: 2rem;
-}
-
-form input {
-  margin-bottom: 1rem;
-  padding: 1rem;
-  width: 80%;
-}
-
-form textarea {
-  height: 15rem;
-  margin-bottom: 1rem;
-  width: 80%;
-  padding: 1rem;
-  resize: none;
 }
 
 button {
@@ -798,13 +594,6 @@ footer {
   margin: 0;
 }
 
-.contact-text {
-  color: var(--accent-color);
-  font-size: 1.4rem;
-  margin: 0;
-  font-weight: 500;
-}
-
 @media screen and (max-width: 768px) {
   .social-links {
     gap: 1.5rem;
@@ -816,10 +605,6 @@ footer {
   
   .copyright {
     font-size: 1rem;
-  }
-  
-  .contact-text {
-    font-size: 1.2rem;
   }
 }
 
@@ -991,10 +776,7 @@ footer {
   }
   
   /* Center video elements */
-  .videoplayers, 
-  .video-container,
-  .image_box,
-  #mp3Image {
+  .videoplayers {
     margin: 0 auto;
     display: block;
     width: 100%;
@@ -1022,12 +804,6 @@ footer {
   .portfolioTitle {
     margin-bottom: 1rem !important; /* Reduced from 2rem */
   }
-  /* Ensure project videos are centered properly on all screens */
-.video-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
 }
 
 /* Navigation - Fully Transparent Background */
@@ -1179,26 +955,5 @@ nav:active {
   }
 }
 
-/* Make ARCS and CodePath logos consistent */
-.arcspic.centered-logo {
-  width: 10rem;
-  height: auto;
-  object-fit: contain;
-  margin: auto;
-}
-
 @media screen and (max-width: 768px) {
-  .arcspic.centered-logo {
-    width: 8rem;
-    height: auto;
-    object-fit: contain;
-    margin: 1rem auto;
-    display: block;
-  }
-  
-  .educationCard {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
 }
