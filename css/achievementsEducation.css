@@ -1,9 +1,5 @@
-/* MOBILE VIEW */
-
-/* Add heading style to match other sections */
-.education h2, 
-.achievements h2,
-.experience-section h2 {
+/* Education heading styles */
+.education h2 {
   font-family: 'Montserrat', 'Arial Black', sans-serif;
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -14,9 +10,7 @@
   color: #000000;
 }
 
-.education h2 span, 
-.achievements h2 span,
-.experience-section h2 span {
+.education h2 span {
   background: linear-gradient(90deg, #6366f1 0%, #80b1ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -24,224 +18,22 @@
   text-fill-color: transparent;
 }
 
-/* Container for education and experience side by side layout */
-.education-experience-container {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  margin: auto;
-  background-color: #fff;
-  padding: 2rem 0;
-}
-
-.education, 
-.experience-section {
-  width: 90%;
-  margin: auto;
-  text-align: center;
-  color: black;
-  padding-top: 1rem; /* Added a small top padding */
-}
-
-.educationCard {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  box-shadow: 0 4px 24px 0 rgba(99,102,241,0.08);
-  padding: 3rem 3rem 3rem 3rem;
-  margin: 3rem 0 5rem 0;
-  border-radius: 2rem;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(99,102,241,0.1);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.educationCard:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 32px 0 rgba(99,102,241,0.12);
-}
-
-.educationInfo {
-  text-align: center;
-  margin-top: 0;
-  width: 95%;
-  list-style-type: disc;
-}
-
-.accomplishmentTitle{
-  font-weight: 700;
-  font-family: 'Inter', sans-serif;
-}
-
-.accomplishmentTagline{
-  font-style: italic;
-  font-family: 'Inter', sans-serif;
-}
-
-.educationInfo p {
-  line-height: 1.25;
-  font-family: 'Inter', sans-serif;
-}
-
-.educationInfo li {
-  display: list-item;
-  font-size: 1.5rem;
-  list-style-position: outside;
-  margin-left: 2rem;
-  line-height: 3rem;
-  font-family: 'Inter', sans-serif;
-}
-
-.schoolPic {
-  width: 10rem;
-  margin: auto;
-}
-
-#gradCap {
-  width: 27%;
-}
-#compPhone {
-  width: 27%;
-}
-
-/* Add specific font styling for mobile */
 @media screen and (max-width: 768px) {
-  .education h2, 
-  .achievements h2,
-  .experience-section h2 {
+  .education h2 {
     font-family: 'Montserrat', 'Arial Black', sans-serif;
     font-weight: 800;
     letter-spacing: -0.04em;
     font-size: clamp(2.5rem, 5vw, 3.5rem);
-    margin-top: 1rem; /* Reduced further for mobile view */
-  }
-  
-  /* Added more consistent spacing between sections on mobile */
-  .education {
-    padding-top: 0;
-  }
-  
-  /* Make education cards more compact on mobile */
-  .educationCard {
-    margin: 2rem 0 3rem 0; /* Reduced margins */
-    padding: 2rem; /* Reduced padding */
+    margin-top: 1rem;
   }
 }
 
-/* LAPTOP VIEW */
-
 @media screen and (min-width: 1025px) {
-  /* Update font styling for laptop view */
-  .education h2, 
-  .achievements h2,
-  .experience-section h2 {
+  .education h2 {
     font-family: 'Montserrat', 'Arial Black', sans-serif;
     font-weight: 800;
     font-size: 3.2rem;
     letter-spacing: -0.04em;
     text-align: center;
-  }
-  
-  /* Container for side-by-side layout */
-  .education-experience-container {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    gap: 2rem;
-    max-width: 1400px;
-    margin: 0 auto;
-  }
-  
-  .experience-section {
-    flex: 1;
-    max-width: 48%;
-  }
-  
-  .education {
-    flex: 1;
-    max-width: 48%;
-    width: 100%;
-  }
-  
-  #experienceCard {
-    flex-direction: row;
-    width: 100%;
-    padding-right: 5rem;
-  }
-  
-  .educationCard {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    box-shadow: 0px 0px 10px 1px #e3e3e3;
-    padding: 3rem;
-    margin: 3rem 0 5rem 0;
-    width: 100%;
-  }
-  
-  .educationInfo {
-    text-align: left;
-    margin-top: 0;
-    width: 95%;
-    list-style-type: disc;
-    margin-left: 2rem; /* Add margin to move text to the right */
-  }
-  
-  #csun-exp-img {
-    width: clamp(10rem, 3vw, 15rem);
-    height: auto;
-    margin-left: 6rem;
-    margin-right: 6rem;
-  }
-  
-  .educationInfo p {
-    line-height: 1.25;
-  }
-  
-  .educationInfo li {
-    font-size: 2rem;
-    margin-bottom: 1rem;
-  }
-  
-  .schoolPic {
-    width: 15rem;
-    margin: auto;
-  }
-  
-  .arcspic {
-    width: 200px; /* Adjust the width as needed */
-    height: auto;
-    margin: auto;
-  }
-}
-
-/* LARGE DESKTOP VIEW */
-@media screen and (min-width: 1600px) {
-  .education-experience-container {
-    max-width: 1800px;
-  }
-
-  .educationCard {
-    display: flex;
-    flex-direction: row;
-  }
-  
-  #gradCap,
-  #compPhone,
-  .schoolPic {
-    margin-right: 3rem;
-    margin-left: 3rem;
-  }
-
-  #csun-exp-img {
-    width: clamp(10rem, 3vw, 15rem);
-    height: auto;
-    margin-left: 9rem;
-    margin-right: 9rem;
-  }
-
-  #experienceCard {
-    width: 100%;
   }
 }

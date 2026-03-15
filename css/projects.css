@@ -342,24 +342,6 @@
   }
 }
 
-.project_image {
-  width: 100%;
-  border-radius: 0.3rem;
-  /* Add glow effect */
-  border: 1px solid #80b1ff;
-  box-shadow: 0 0 8px 2px rgba(128, 177, 255, 0.4);
-}
-
-#mp3Image {
-  width: 80%;
-  margin: auto;
-  /* Add glow effect */
-  border: 1px solid #80b1ff;
-  box-shadow: 0 0 8px 2px rgba(128, 177, 255, 0.4);
-  border-radius: 0.5rem;
-  overflow: hidden;
-}
-
 /* LAPTOP VIEW */
 
 @media screen and (min-width: 1025px) {
@@ -374,10 +356,7 @@
   .projectDetails {
     padding: 2rem;
   }
-  .project_image,
-  .videoplayers,
-  .image_box,
-  #mp3Image {
+  .videoplayers {
     width: 70rem;
   }
 }
@@ -392,9 +371,5 @@
   }
   .projectDetails {
     padding: 2rem;
-  }
-  #mp3Image,
-  .image_box {
-    width: 70rem;
   }
 }

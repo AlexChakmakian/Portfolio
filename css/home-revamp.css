@@ -325,7 +325,6 @@ body.dark-mode .myDescription {
 }
 
 .project,
-.educationCard,
 .card {
   background: var(--card-bg) !important;
   border: 1px solid var(--line);
@@ -335,7 +334,6 @@ body.dark-mode .myDescription {
 }
 
 body.dark-mode .project,
-body.dark-mode .educationCard,
 body.dark-mode .card {
   border-color: rgba(255, 255, 255, 0.06);
 }
@@ -348,17 +346,14 @@ body.dark-mode .card {
   box-sizing: border-box;
 }
 
-.project_image,
 .videoplayers,
-.image_box,
-#mp3Image {
+.videoplayers {
   width: 100% !important;
   max-width: 100% !important;
   box-sizing: border-box;
 }
 
 .project:hover,
-.educationCard:hover,
 .card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-hover);
@@ -366,10 +361,8 @@ body.dark-mode .card {
 
 .projectDetails h3,
 .card-content h3,
-.educationInfo p,
-.educationInfo li,
 .projectDetails p,
-.contact-text {
+.projectDetails p {
   color: var(--text-main);
 }
 
@@ -404,7 +397,7 @@ body.dark-mode .toolsUsed span {
 .skillsSection {
   width: min(1400px, 98%) !important;
   margin: 2.2rem auto !important;
-  padding: 2.8rem 0.4rem 1.4rem !important;
+  padding: 2.8rem 0.4rem 0.5rem !important;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
@@ -416,10 +409,18 @@ body.dark-mode .toolsUsed span {
 }
 
 .skillsSection .skills-scroll-container {
-  padding: 1.2rem 0 2.2rem;
+  padding: 1.2rem 0 1rem;
   overflow: hidden;
   mask-image: linear-gradient(to right, transparent 0, black 8%, black 92%, transparent 100%);
   -webkit-mask-image: linear-gradient(to right, transparent 0, black 8%, black 92%, transparent 100%);
+}
+
+.skillsSection + .education-experience-container::before {
+  margin-bottom: 3rem;
+}
+
+.skillsSection + .education-experience-container {
+  padding-top: 2.25rem;
 }
 
 .skillsSection .skills-scroll-container::before,
@@ -498,10 +499,6 @@ body.dark-mode .skillsSection .skill-item {
   margin-bottom: 4rem;
 }
 
-.education-experience-container #activities > .edu-card {
-  height: 100%;
-}
-
 /* New edu-card: compact vertical layout */
 .edu-card {
   display: flex;
@@ -571,6 +568,7 @@ body.dark-mode .edu-card-logo {
 }
 
 .edu-card-list li {
+  display: list-item;
   font-size: 1.35rem;
   line-height: 1.55;
   color: var(--text-soft);
@@ -637,6 +635,7 @@ body.dark-mode .senior-project-card {
 
 .senior-project-caption {
   padding: 1.6rem 2rem;
+  text-align: center;
 }
 
 .senior-project-badge {
@@ -654,11 +653,6 @@ body.dark-mode .senior-project-card {
   margin: 0;
   line-height: 1.5;
   font-family: 'Inter', sans-serif;
-}
-
-/* Hide old educationCard styles - fallback if old markup exists */
-.educationCard {
-  display: none;
 }
 
 .footerLinks {
@@ -704,10 +698,6 @@ body.dark-mode .footerLinks {
   .education-experience-container .education {
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
-  }
-
-  .education-experience-container #activities {
-    grid-auto-rows: 1fr;
   }
 
   .edu-card-title {
