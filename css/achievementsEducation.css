@@ -1,39 +1,227 @@
-/* Education heading styles */
-.education h2 {
+/* ── Education & Activities — overlapping columns ───────── */
+
+.education-experience-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: visible;
+}
+
+.overlap-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+  width: 100%;
+}
+
+.overlap-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+/* ── Headings ────────────────────────────────────────────── */
+
+.overlap-col h2 {
   font-family: 'Montserrat', 'Arial Black', sans-serif;
   font-weight: 800;
   letter-spacing: -0.04em;
-  font-size: clamp(2.5rem, 4vw, 4rem);
-  margin-top: 2rem; /* Reduced from 5rem to 2rem */
-  margin-bottom: 3rem;
-  text-align: center;
-  color: #000000;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  margin: 0 0 0.6rem;
+  color: var(--text-main);
 }
 
-.education h2 span {
+.overlap-col h2 span {
   background: linear-gradient(90deg, #6366f1 0%, #80b1ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  text-fill-color: transparent;
 }
 
-@media screen and (max-width: 768px) {
-  .education h2 {
-    font-family: 'Montserrat', 'Arial Black', sans-serif;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    font-size: clamp(2.5rem, 5vw, 3.5rem);
-    margin-top: 1rem;
+.overlap-col h2::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-top: 0.6rem;
+  background: linear-gradient(90deg, #6366f1 0%, #80b1ff 100%);
+  border-radius: 2px;
+}
+
+/* ── Edu-card ────────────────────────────────────────────── */
+
+.edu-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.4rem;
+  background: var(--card-bg) !important;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  border-radius: 1.6rem;
+  padding: 2.4rem 2rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.edu-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+body.dark-mode .edu-card {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.edu-card-logo {
+  width: 5.2rem;
+  height: 5.2rem;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 0.6rem;
+}
+
+body.dark-mode .edu-card-logo {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.edu-card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.edu-card-title {
+  font-family: 'Montserrat', 'Inter', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 0.5rem;
+  line-height: 1.3;
+}
+
+.edu-card-role {
+  display: inline-block;
+  font-size: 1.3rem;
+  font-family: 'Inter', sans-serif;
+  color: var(--accent-color);
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.edu-card-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.2rem;
+  text-align: left;
+}
+
+.edu-card-list li {
+  display: list-item;
+  font-size: 1.35rem;
+  line-height: 1.55;
+  color: var(--text-soft);
+  padding-left: 1.4rem;
+  position: relative;
+  margin-bottom: 0.5rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.edu-card-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  opacity: 0.5;
+}
+
+.edu-card-link {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--accent-color) !important;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.edu-card-link:hover {
+  opacity: 0.75;
+}
+
+/* ── Photo inside edu-card ───────────────────────────────── */
+
+.edu-card-photo {
+  width: 100%;
+  border-radius: 1rem;
+  overflow: hidden;
+  margin-top: 0.4rem;
+}
+
+.edu-card-photo img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 30%;
+  height: 140px;
+  border-radius: 1rem;
+}
+
+/* ── Tablet+ : two-column overlap ────────────────────────── */
+
+@media screen and (min-width: 769px) {
+  .overlap-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .overlap-col--right {
+    margin-top: 16rem;
   }
 }
 
+/* ── Desktop tweaks ──────────────────────────────────────── */
+
 @media screen and (min-width: 1025px) {
-  .education h2 {
-    font-family: 'Montserrat', 'Arial Black', sans-serif;
-    font-weight: 800;
-    font-size: 3.2rem;
-    letter-spacing: -0.04em;
+  .overlap-col h2::after {
+    width: 56px;
+    height: 4px;
+  }
+
+  .edu-card-title {
+    font-size: 1.9rem;
+  }
+
+  .edu-card-list li {
+    font-size: 1.45rem;
+  }
+}
+
+/* ── Mobile tweaks ───────────────────────────────────────── */
+
+@media screen and (max-width: 768px) {
+  .edu-card {
+    padding: 2rem 1.4rem;
+    gap: 1rem;
+  }
+
+  .edu-card-logo {
+    width: 4.6rem;
+    height: 4.6rem;
+  }
+
+  .overlap-col h2 {
     text-align: center;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+  }
+
+  .overlap-col h2::after {
+    margin-left: auto;
+    margin-right: auto;
   }
 }

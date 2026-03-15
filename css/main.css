@@ -889,7 +889,6 @@ nav:active {
 /* Section Headings with Modern Underline */
 .portfolioTitle, 
 .mySkillsHeading, 
-.education h2, 
 .contactMe h2 {
   position: relative;
   display: inline-block;
@@ -899,7 +898,6 @@ nav:active {
 
 .portfolioTitle::after, 
 .mySkillsHeading::after, 
-.education h2::after, 
 .contactMe h2::after {
   content: "";
   position: absolute;
@@ -916,7 +914,6 @@ nav:active {
 /* Make sure section titles are centered */
 .portfolioTitle, 
 .mySkillsHeading, 
-.education h2, 
 .contactMe h2 {
   text-align: center;
   width: 100%;
@@ -925,7 +922,6 @@ nav:active {
 /* Section spacing consistency */
 .Projects,
 .experienceTwo,
-.education,
 .skillsSection,
 .contactMe {
   display: flex;
@@ -938,7 +934,6 @@ nav:active {
 @media screen and (max-width: 768px) {
   .portfolioTitle::after, 
   .mySkillsHeading::after, 
-  .education h2::after, 
   .contactMe h2::after {
     width: 50px;
     height: 3px;
@@ -948,7 +943,6 @@ nav:active {
 @media screen and (min-width: 1024px) {
   .portfolioTitle::after, 
   .mySkillsHeading::after, 
-  .education h2::after, 
   .contactMe h2::after {
     width: 80px;
     height: 4px;
