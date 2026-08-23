@@ -160,7 +160,7 @@
     var inv = 1 / (ms * 0.55);
     var THRESHOLD = 0.08;
 
-    var restColor = dk ? 'rgba(129,140,248,0.25)' : 'rgba(99,102,241,0.22)';
+    var restColor = dk ? 'rgba(125,211,252,0.28)' : 'rgba(56,189,248,0.22)';
     var restPath = new Path2D();
     var activeDots = [];
 
@@ -187,19 +187,12 @@
       var ax = activeDots[j];
       var ay = activeDots[j + 1];
       var s = activeDots[j + 2];
-      var alpha = (dk ? 0.25 : 0.22) + (dk ? 0.7 : 0.58) * s;
+      var alpha = (dk ? 0.3 : 0.25) + (dk ? 0.65 : 0.55) * s;
       var rad = base + base * 2.0 * s;
-
-      var cr, cg, cb;
-      if (dk) {
-        cr = (129 + 50 * s) | 0;
-        cg = (140 + 80 * s) | 0;
-        cb = 248;
-      } else {
-        cr = 99;
-        cg = 102;
-        cb = 241;
-      }
+      // Accent cyan (#38bdf8) → near-white cyan on strong hover
+      var cr = (56 + (180 * s)) | 0;
+      var cg = (189 + (50 * s)) | 0;
+      var cb = (248 + (7 * s)) | 0;
 
       ctx.beginPath();
       ctx.arc(ax, ay, rad, 0, 6.2832);
@@ -209,7 +202,7 @@
       if (s > 0.3) {
         ctx.beginPath();
         ctx.arc(ax, ay, rad * 3.5, 0, 6.2832);
-        ctx.fillStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + (s * (dk ? 0.08 : 0.04)) + ')';
+        ctx.fillStyle = 'rgba(56,189,248,' + (s * (dk ? 0.1 : 0.05)) + ')';
         ctx.fill();
       }
     }

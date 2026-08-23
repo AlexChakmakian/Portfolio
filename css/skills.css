@@ -21,7 +21,7 @@
 }
 
 .mySkillsHeading span {
-  background: linear-gradient(90deg, #6366f1 0%, #80b1ff 100%);
+  background: linear-gradient(90deg, #38bdf8 0%, #7dd3fc 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -73,7 +73,7 @@
   backdrop-filter: blur(10px);
   border-radius: 20px;
   padding: 2rem 1.5rem;
-  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.1);
+  box-shadow: 0 4px 20px rgba(56, 189, 248, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.3);
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   min-width: 140px;
@@ -84,8 +84,8 @@
 .skill-item:hover {
   transform: translateY(-8px) scale(1.05);
   background: rgba(255, 255, 255, 0.8);
-  box-shadow: 0 8px 30px rgba(99, 102, 241, 0.2);
-  border-color: rgba(99, 102, 241, 0.3);
+  box-shadow: 0 8px 30px rgba(56, 189, 248, 0.2);
+  border-color: rgba(56, 189, 248, 0.3);
 }
 
 /* Floating animation */
@@ -99,14 +99,14 @@
 
 .iconifySkills {
   font-size: 3.5rem;
-  color: #6366f1;
-  filter: drop-shadow(0 4px 12px rgba(99, 102, 241, 0.3));
+  color: #38bdf8;
+  filter: drop-shadow(0 4px 12px rgba(56, 189, 248, 0.3));
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   margin-bottom: 0.8rem;
 }
 
 .skill-item:hover .iconifySkills {
-  color: #80b1ff;
+  color: #7dd3fc;
   filter: drop-shadow(0 8px 24px rgba(128, 177, 255, 0.4));
   transform: scale(1.1);
 }

@@ -5,7 +5,7 @@
   --card-bg: rgba(255, 255, 255, 0.92);
   --text-main: #0f172a;
   --text-soft: #475569;
-  --line: rgba(99, 102, 241, 0.16);
+  --line: rgba(56, 189, 248, 0.16);
   --shadow-soft: 0 12px 32px rgba(15, 23, 42, 0.08);
   --shadow-hover: 0 18px 40px rgba(15, 23, 42, 0.14);
 }
@@ -168,7 +168,7 @@ a {
   aspect-ratio: 1;
   top: 5%;
   left: 8%;
-  background: radial-gradient(circle, rgba(99,102,241,0.45) 0%, rgba(129,140,248,0.18) 35%, transparent 70%);
+  background: radial-gradient(circle, rgba(56,189,248,0.42) 0%, rgba(125,211,252,0.16) 35%, transparent 70%);
   opacity: 0.8;
   animation: aurora-a 18s ease-in-out infinite alternate;
 }
@@ -178,7 +178,7 @@ a {
   aspect-ratio: 1;
   bottom: 5%;
   right: 5%;
-  background: radial-gradient(circle, rgba(6,182,212,0.4) 0%, rgba(56,189,248,0.14) 35%, transparent 70%);
+  background: radial-gradient(circle, rgba(14,165,233,0.38) 0%, rgba(56,189,248,0.12) 35%, transparent 70%);
   opacity: 0.75;
   animation: aurora-b 22s ease-in-out infinite alternate;
 }
@@ -188,7 +188,7 @@ a {
   aspect-ratio: 1;
   top: 30%;
   right: 25%;
-  background: radial-gradient(circle, rgba(139,92,246,0.35) 0%, rgba(167,139,250,0.12) 35%, transparent 70%);
+  background: radial-gradient(circle, rgba(103,232,249,0.32) 0%, rgba(165,243,252,0.1) 35%, transparent 70%);
   opacity: 0.65;
   animation: aurora-c 15s ease-in-out infinite alternate;
 }
@@ -206,17 +206,17 @@ a {
   100% { transform: translate(10%, -18%) scale(1.22) rotate(15deg); }
 }
 
-/* Dark-mode aurora — vivid cool accents against warm charcoal */
+/* Dark-mode aurora — clear cyan-azure (no purple) */
 body.dark-mode .hero-aurora-blob:nth-child(1) {
-  background: radial-gradient(circle, rgba(99,102,241,0.5) 0%, rgba(67,56,202,0.16) 35%, transparent 70%);
+  background: radial-gradient(circle, rgba(56,189,248,0.48) 0%, rgba(14,165,233,0.14) 35%, transparent 70%);
   opacity: 0.9;
 }
 body.dark-mode .hero-aurora-blob:nth-child(2) {
-  background: radial-gradient(circle, rgba(6,182,212,0.42) 0%, rgba(8,145,178,0.14) 35%, transparent 70%);
+  background: radial-gradient(circle, rgba(34,211,238,0.4) 0%, rgba(6,182,212,0.12) 35%, transparent 70%);
   opacity: 0.85;
 }
 body.dark-mode .hero-aurora-blob:nth-child(3) {
-  background: radial-gradient(circle, rgba(139,92,246,0.38) 0%, rgba(124,58,237,0.12) 35%, transparent 70%);
+  background: radial-gradient(circle, rgba(125,211,252,0.36) 0%, rgba(56,189,248,0.1) 35%, transparent 70%);
   opacity: 0.8;
 }
 
@@ -293,9 +293,9 @@ body.dark-mode .myDescription {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(128, 177, 255, 0.14) 18%,
-    rgba(128, 177, 255, 0.42) 50%,
-    rgba(128, 177, 255, 0.14) 82%,
+    rgba(56, 189, 248, 0.14) 18%,
+    rgba(56, 189, 248, 0.42) 50%,
+    rgba(56, 189, 248, 0.14) 82%,
     transparent 100%
   );
   opacity: 0.8;

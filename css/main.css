@@ -2,8 +2,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  --accent-color: #6366f1;
-  --accent-hover: #4f46e5;
+  --accent-color: #38bdf8;
+  --accent-hover: #0ea5e9;
   --back-color: #0f172a;
   --text-primary: #1e293b;
   --text-secondary: #64748b;
@@ -272,7 +272,7 @@ body {
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;700&family=Alfa+Slab+One&display=swap');
 
 :root {
-  --accent-color: #80b1ff;
+  --accent-color: #38bdf8;
   --back-color: #181a1b;
 }
 
@@ -906,7 +906,7 @@ nav:active {
   transform: translateX(-50%);
   width: 60px;
   height: 4px;
-  background: linear-gradient(90deg, #6366f1 0%, #80b1ff 100%);
+  background: linear-gradient(90deg, #38bdf8 0%, #7dd3fc 100%);
   border-radius: 2px;
   box-shadow: 0 2px 8px rgba(128, 177, 255, 0.5);
 }

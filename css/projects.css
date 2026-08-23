@@ -144,9 +144,9 @@
 
 /* Demo Button - Live demos/play */
 .demoButton {
-  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
   color: white;
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
 }
 
 .demoButton .iconify {
@@ -157,8 +157,8 @@
 
 .demoButton:hover {
   transform: translateY(-3px);
-  box-shadow: 0 6px 15px rgba(99, 102, 241, 0.4);
-  background: linear-gradient(135deg, #6366f1 10%, #4338ca 100%);
+  box-shadow: 0 6px 15px rgba(56, 189, 248, 0.4);
+  background: linear-gradient(135deg, #38bdf8 10%, #0284c7 100%);
 }
 
 .demoButton:hover .iconify {
@@ -327,10 +327,10 @@
   box-shadow: none;
   text-shadow:
     0 0 1px #fff,
-    0 0 3px #80b1ff88,
-    0 0 8px #80b1ff55,
-    0 0 16px #80b1ff33,
-    0 0 32px #80b1ff22;
+    0 0 3px #38bdf888,
+    0 0 8px #38bdf855,
+    0 0 16px #38bdf833,
+    0 0 32px #38bdf822;
 }
 
 /* Mobile adjustments for project title glow */
