@@ -11,21 +11,17 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://alexanderchakmakian.com/chess/">
 
-    <link rel="preload" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css" as="style">
-    <link rel="preload" href="../css/chess-styles.css" as="style">
-    <link rel="preload" href="leaderboard-styles.css" as="style">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
     <link rel="stylesheet" href="../css/chess-styles.css">
-    <link rel="stylesheet" href="leaderboard-styles.css">
+    <link rel="modulepreload" href="chess-core.js">
     <script src="https://code.iconify.design/1/1.0.7/iconify.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js" defer></script>
+    <script type="module" src="app.js"></script>
 </head>
 <body>
-    <nav id="main-navigation" role="navigation" aria-label="Main Navigation">
+    <nav id="main-navigation" aria-label="Main Navigation">
         <ul>
             <li>
                 <a class="myLinks" href="/" aria-label="Back to Home">
@@ -52,30 +48,32 @@
         <header class="header">
             <h1>
                 Alex's Chess Bot
-                <span class="leaderboard-icon" id="leaderboardBtn" title="View Leaderboard" role="button" tabindex="0">
+                <button class="icon-btn" id="leaderboardBtn" type="button" title="Leaderboard" aria-label="Open leaderboard">
                     <span class="iconify" data-icon="material-symbols:leaderboard"></span>
-                </span>
+                </button>
             </h1>
             <p class="tagline">Can you beat me? · <em>trained on my games</em></p>
         </header>
 
-        <div class="status-row">
-            <div class="status" id="status">Make your move</div>
-            <div class="loading-indicator" id="loading">
-                <img src="../images/alex_face.png" alt="" id="alex-thinking-img">
-                <span>Thinking…</span>
-            </div>
+        <div class="status" id="status" aria-live="polite">
+            <img src="../images/alex_face.png" alt="">
+            <span id="statusText">Your move</span>
         </div>
 
-        <div class="board-container">
-            <div class="board-background">
-                <div id="myBoard"></div>
-            </div>
+        <div class="board-area">
+            <div class="board" id="board"></div>
         </div>
 
-        <div class="game-controls">
-            <button id="startBtn" type="button">New Game</button>
+        <ol class="move-list" id="moveList" aria-label="Moves"></ol>
+
+        <div class="controls">
+            <select id="level" aria-label="Difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+            </select>
             <button id="undoBtn" type="button">Undo</button>
+            <button id="newBtn" type="button" class="primary">New Game</button>
         </div>
     </main>
 
@@ -89,14 +87,28 @@
         <p class="copyright">© 2026 Alexander Chakmakian</p>
     </footer>
 
-    <div id="leaderboardModal" class="modal">
-        <div class="modal-content" id="leaderboardContent"></div>
-    </div>
+    <dialog id="leaderboard" class="modal">
+        <header class="modal-header">
+            <h2>Leaderboard</h2>
+            <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+        </header>
+        <p class="subheading">Fewest moves to beat the bot</p>
+        <table>
+            <thead><tr><th>#</th><th>Player</th><th>Level</th><th>Moves</th><th>Date</th></tr></thead>
+            <tbody id="leaderboardRows"></tbody>
+        </table>
+    </dialog>
 
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js" defer></script>
-    <script src="chess-game.js" defer></script>
+    <dialog id="victory" class="modal">
+        <form method="dialog" id="victoryForm">
+            <header class="modal-header"><h2>You beat me! 🎉</h2></header>
+            <p class="subheading" id="victoryText"></p>
+            <input id="winnerName" maxlength="24" placeholder="Your name" autocomplete="nickname" required>
+            <div class="controls">
+                <button value="skip" formnovalidate type="submit">Skip</button>
+                <button value="save" type="submit" class="primary">Save</button>
+            </div>
+        </form>
+    </dialog>
 </body>
 </html>

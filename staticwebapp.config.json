@@ -26,7 +26,7 @@
     }
   },
   "globalHeaders": {
-    "content-security-policy": "default-src 'self' 'unsafe-inline' 'unsafe-eval' https://polite-moss-079c74310.6.azurestaticapps.net https://*.azurestaticapps.net https://alexjacob.dev https://*.cloudflare.com https://*.googleapis.com https://*.gstatic.com https://*.freesound.org https://cdn.freesound.org https://*.jsdelivr.net https://*.chessboardjs.com;",
+    "content-security-policy": "default-src 'self' 'unsafe-inline' 'unsafe-eval' https://polite-moss-079c74310.6.azurestaticapps.net https://*.azurestaticapps.net https://alexjacob.dev https://*.cloudflare.com https://*.googleapis.com https://*.gstatic.com https://*.freesound.org https://cdn.freesound.org https://*.jsdelivr.net;",
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization"
