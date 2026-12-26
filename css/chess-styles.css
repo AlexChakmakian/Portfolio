@@ -77,7 +77,6 @@ button, select, input { font: inherit; color: inherit; }
         padding: 1rem 1.25rem;
     }
     .header { text-align: left; }
-    .move-list { display: grid; grid-template-columns: 1fr; max-height: none; }
 }
 
 .header { grid-area: header; text-align: center; }
@@ -251,6 +250,10 @@ button, select, input { font: inherit; color: inherit; }
 .move-list li::marker { font-size: 0.75rem; }
 .move-list span { display: inline-block; min-width: 3.4rem; padding: 0.1rem 0.35rem; color: #fff; }
 .move-list li:last-child span:last-child { border-radius: 4px; background: rgba(79, 172, 254, 0.25); }
+
+@media (min-width: 860px) {
+    .move-list { display: grid; max-height: none; font-size: 0.9rem; }
+}
 
 /* —— Controls —— */
 .controls { grid-area: controls; display: flex; gap: 0.5rem; }
