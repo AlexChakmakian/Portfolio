@@ -265,11 +265,13 @@ button, select, input { font: inherit; color: inherit; }
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
+    white-space: nowrap;
     transition: background 0.15s, transform 0.15s;
 }
 
 .controls > *:hover:not(:disabled) { background: rgba(255, 255, 255, 0.14); transform: translateY(-1px); }
 .controls > :disabled { opacity: 0.45; cursor: default; }
+.controls select { flex: 0 0 auto; }
 .controls select option { color: #000; }
 .controls .primary { border: 0; background: linear-gradient(135deg, #00b09b, #0dcb76); }
 .controls .primary:hover { background: linear-gradient(135deg, #00c2aa, #18dd85); }
