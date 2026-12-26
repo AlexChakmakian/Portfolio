@@ -89,7 +89,7 @@ function renderStatus() {
     else if (pos.inCheck() && !thinking) text += ' — you are in check';
     $('statusText').textContent = text;
     $('status').classList.toggle('thinking', thinking);
-    $('undoBtn').disabled = !played.length;
+    $('undoBtn').disabled = $('newBtn').disabled = !played.length;
     return result;
 }
 
@@ -170,6 +170,7 @@ function cancelBot() {
 }
 
 function newGame() {
+    if (played?.length && !confirm('Start a new game? This will reset the current game.')) return;
     cancelBot();
     pos = new Position();
     played = [];

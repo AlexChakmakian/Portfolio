@@ -215,23 +215,25 @@ function search(timeMs, maxDepth) {
 }
 
 // --- Opening book: Alex's replies, weighted by how often he played them ---
-const ALEX = ['TheKingAlex69', 'xKingAIex'], PGN_FILES = ['my-games.pgn', 'my-games2.pgn'], BOOK_PLIES = 16;
+const ALEX = ['TheKingAlex69', 'xKingAIex'], PGN_FILES = [['my-games.pgn', 1], ['my-games2.pgn', 3]], BOOK_PLIES = 24;
 const book = new Map();
 
-const bookReady = Promise.all(PGN_FILES.map(f => fetch(f).then(r => r.text()).catch(() => ''))).then(texts => {
-    for (const game of parsePgn(texts.join('\n\n'))) {
-        const alexColor = ALEX.includes(game.black) ? 1 : ALEX.includes(game.white) ? 0 : -1;
-        if (alexColor < 0) continue;
-        const p = new Position();
-        for (const san of game.moves.slice(0, BOOK_PLIES)) {
-            const m = p.fromSan(san);
-            if (!m) break;
-            if (p.turn === alexColor) {
-                const entry = book.get(p.hash) || new Map();
-                entry.set(m, (entry.get(m) || 0) + 1);
-                book.set(p.hash, entry);
+const bookReady = Promise.all(PGN_FILES.map(([file, weight]) => fetch(file).then(r => r.text()).then(text => ({ text, weight })).catch(() => ({ text: '', weight })))).then(files => {
+    for (const { text, weight } of files) {
+        for (const game of parsePgn(text)) {
+            const alexColor = ALEX.includes(game.black) ? 1 : ALEX.includes(game.white) ? 0 : -1;
+            if (alexColor < 0) continue;
+            const p = new Position();
+            for (const san of game.moves.slice(0, BOOK_PLIES)) {
+                const m = p.fromSan(san);
+                if (!m) break;
+                if (p.turn === alexColor) {
+                    const entry = book.get(p.hash) || new Map();
+                    entry.set(m, (entry.get(m) || 0) + weight);
+                    book.set(p.hash, entry);
+                }
+                p.make(m);
             }
-            p.make(m);
         }
     }
 }).catch(() => {});
@@ -244,7 +246,7 @@ function bookMove() {
     return 0;
 }
 
-const LEVELS = { easy: { time: 100, depth: 1 }, medium: { time: 500, depth: 5 }, hard: { time: 1500, depth: 64 } };
+const LEVELS = { easy: { time: 100, depth: 1 }, medium: { time: 400, depth: 4 }, hard: { time: 1500, depth: 64 } };
 
 onmessage = async ({ data: { id, moves, level } }) => {
     await bookReady;
