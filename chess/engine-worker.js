@@ -202,16 +202,15 @@ function search(timeMs, maxDepth) {
     killers = [];
     history.fill(0);
     deadline = Date.now() + timeMs;
-    let bestMove = pos.legalMoves()[0], score = 0;
+    let bestMove = pos.legalMoves()[0];
     for (let depth = 1; depth <= maxDepth; depth++) {
         rootBest = 0;
         const s = negamax(depth, -INF, INF, 0, false);
         if (rootBest) bestMove = rootBest;
         if (stopped) break;
-        score = s;
         if (Math.abs(s) > MATE - 100 || Date.now() > deadline - timeMs / 2) break;
     }
-    return { move: bestMove, score };
+    return bestMove;
 }
 
 // --- Opening book: Alex's replies, weighted by how often he played them ---
@@ -252,7 +251,6 @@ onmessage = async ({ data: { id, moves, level } }) => {
     await bookReady;
     pos = new Position();
     for (const uci of moves) pos.make(pos.fromUci(uci));
-    const fromBook = bookMove();
-    const { move } = fromBook ? { move: fromBook } : search(LEVELS[level].time, LEVELS[level].depth);
-    postMessage({ id, move: toUci(move), book: !!fromBook });
+    const move = bookMove() || search(LEVELS[level].time, LEVELS[level].depth);
+    postMessage({ id, move: toUci(move) });
 };
