@@ -2,7 +2,7 @@ import { Position, WHITE, BLACK, QUEEN, KNIGHT, ROOK, BISHOP, FROM, TO, PROMO, t
 
 const $ = id => document.getElementById(id);
 const boardEl = $('board');
-const MIN_THINK_MS = 450;
+const thinkMs = () => 500 + Math.random() * 1100;
 const pieceCode = p => (p >> 3 ? 'b' : 'w') + ' PNBRQK'[p & 7];
 const squareAt = (row, col) => (7 - row) * 16 + col;
 const place = (el, sq) => { el.style.transform = `translate(${(sq & 7) * 100}%, ${(7 - (sq >> 4)) * 100}%)`; };
@@ -152,7 +152,7 @@ function startWorker() {
             if (data.id !== requestId) return;
             thinkingSince = null;
             play(pos.fromUci(data.move));
-        }, Math.max(0, MIN_THINK_MS - (performance.now() - thinkingSince)));
+        }, Math.max(0, thinkMs() - (performance.now() - thinkingSince)));
     };
 }
 
