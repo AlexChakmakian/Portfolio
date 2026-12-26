@@ -231,8 +231,7 @@ button, select, input { font: inherit; color: inherit; }
     flex-wrap: wrap;
     align-content: start;
     gap: 0 0.25rem;
-    min-height: 2rem;
-    max-height: 8rem;
+    height: 8rem;
     margin: 0;
     padding: 0.35rem 0.5rem;
     list-style-position: inside;
@@ -252,7 +251,7 @@ button, select, input { font: inherit; color: inherit; }
 .move-list li:last-child span:last-child { border-radius: 4px; background: rgba(79, 172, 254, 0.25); }
 
 @media (min-width: 860px) {
-    .move-list { display: grid; max-height: none; font-size: 0.9rem; }
+    .move-list { display: grid; height: auto; font-size: 0.9rem; }
 }
 
 /* —— Controls —— */
