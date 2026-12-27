@@ -791,7 +791,7 @@ footer {
   }
   
   /* Increase tap target size for buttons on mobile */
-  button {
+  button:not(#theme-toggle) {
     min-width: 120px;
     min-height: 44px;
   }
