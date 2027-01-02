@@ -345,6 +345,96 @@ body.dark-mode .hero-aurora-blob:nth-child(3) {
   transform: rotate(45deg);
 }
 
+/* ── Floating chess invite ───────────────────────────── */
+
+.hero-chess {
+  --bubble-bg: #fff;
+  --bubble-line: #a9d8f2;
+  position: absolute;
+  bottom: calc(50% + 19rem); /* clears the centered heading at any height */
+  right: 9%;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.8rem;
+  color: #0369a1;
+  animation: hero-chess-float 5s ease-in-out infinite alternate;
+}
+
+body.dark-mode .hero-chess {
+  --bubble-bg: color-mix(in srgb, var(--accent-color) 8%, var(--section-bg));
+  --bubble-line: color-mix(in srgb, var(--text-soft) 50%, var(--section-bg));
+  color: var(--accent-color);
+}
+
+.hero-chess path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-chess[hidden] {
+  display: none;
+}
+
+.hero-chess-knight {
+  stroke-width: 0.55;
+  height: 3.6rem;
+  margin-bottom: -3.6rem;
+  opacity: 0.65;
+  transition: opacity 0.2s ease;
+}
+
+.hero-chess-knight path {
+  fill: color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.hero-chess:hover .hero-chess-knight,
+.hero-chess:focus-visible .hero-chess-knight {
+  opacity: 1;
+}
+
+/* Fixed size so the outline and tail can be one seamless SVG shape */
+.hero-chess-bubble {
+  position: relative;
+  isolation: isolate;
+  width: 150px;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 32px;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+
+.hero-chess-bubble svg {
+  position: absolute;
+  top: 0;
+  left: -4px;
+  z-index: -1;
+  width: 154px;
+  height: 39px;
+}
+
+.hero-chess-bubble path {
+  fill: var(--bubble-bg);
+  stroke: var(--bubble-line);
+}
+
+.hero-chess:hover .hero-chess-bubble,
+.hero-chess:focus-visible .hero-chess-bubble {
+  --bubble-line: currentColor;
+  opacity: 1;
+}
+
+@keyframes hero-chess-float {
+  from { transform: translateY(-0.6rem); }
+  to   { transform: translateY(0.6rem); }
+}
+
 body.dark-mode .hero-nav {
   background: rgba(255, 255, 255, 0.08);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
@@ -658,6 +748,11 @@ body.dark-mode .footerLinks {
     padding-bottom: 8rem;
   }
 
+  .hero-chess {
+    scale: 0.82;
+    transform-origin: bottom right;
+  }
+
   .hero-nav {
     margin-top: 2.4rem;
   }
@@ -706,5 +801,6 @@ body.dark-mode .footerLinks {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-aurora-blob { animation: none !important; }
+  .hero-chess { animation: none; }
   .hero-nav-pill { transition: none; }
 }

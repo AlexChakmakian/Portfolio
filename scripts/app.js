@@ -83,6 +83,10 @@ const initPage = () => {
   applyTheme(isDarkMode);
   initHeroNav();
 
+  // Show the chess invite on roughly half of page loads
+  const chessInvite = document.querySelector('.hero-chess');
+  if (chessInvite) chessInvite.hidden = Math.random() < 0.5;
+
   if (toggleButton) {
     toggleButton.addEventListener('click', () => {
       const nextIsDarkMode = !document.body.classList.contains('dark-mode');
