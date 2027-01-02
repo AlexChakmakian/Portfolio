@@ -118,7 +118,7 @@ a {
   box-shadow: none;
   background: var(--hero-bg) !important;
   border-radius: 0;
-  padding: 12rem 2rem 8rem;
+  padding: 8rem 2rem 10rem;
   position: relative;
   overflow: hidden;
 }
@@ -606,10 +606,6 @@ body.dark-mode .footerLinks {
 }
 
 @media screen and (min-width: 1025px) {
-  .topBack {
-    padding-top: 14rem;
-  }
-
   .Projects,
   .experienceTwo,
   .skillsSection,
