@@ -23,6 +23,57 @@ const applyTheme = (isDarkMode) => {
   }
 };
 
+const initHeroNav = () => {
+  const nav = document.querySelector('.hero-nav');
+  const pill = nav && nav.querySelector('.hero-nav-pill');
+  if (!nav || !pill) return;
+
+  const links = [...nav.querySelectorAll('a')];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let index = 0;
+  let timer = null;
+
+  const moveTo = (next) => {
+    index = next;
+    links.forEach((link, i) => link.classList.toggle('is-active', i === index));
+    const link = links[index];
+    pill.style.width = `${link.offsetWidth}px`;
+    pill.style.transform = `translateX(${link.offsetLeft}px)`;
+  };
+
+  const stop = () => {
+    clearInterval(timer);
+    timer = null;
+  };
+
+  const start = () => {
+    if (reduceMotion || timer || document.hidden) return;
+    timer = setInterval(() => moveTo((index + 1) % links.length), 3000);
+  };
+
+  links.forEach((link, i) => {
+    link.addEventListener('mouseenter', () => {
+      stop();
+      moveTo(i);
+    });
+    link.addEventListener('focus', () => {
+      stop();
+      moveTo(i);
+    });
+  });
+
+  nav.addEventListener('mouseleave', start);
+  nav.addEventListener('focusout', (event) => {
+    if (!nav.contains(event.relatedTarget)) start();
+  });
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  window.addEventListener('resize', () => moveTo(index));
+
+  moveTo(0);
+  start();
+  window.addEventListener('load', () => moveTo(index));
+};
+
 const initPage = () => {
   const toggleButton = document.getElementById('theme-toggle');
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -30,6 +81,7 @@ const initPage = () => {
   const isDarkMode = savedTheme ? savedTheme === 'dark' : prefersDark;
 
   applyTheme(isDarkMode);
+  initHeroNav();
 
   if (toggleButton) {
     toggleButton.addEventListener('click', () => {

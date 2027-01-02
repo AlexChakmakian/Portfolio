@@ -25,9 +25,6 @@
     <link rel="preload" href="css/main.css" as="style">
     <link rel="preload" href="./aos-master/dist/aos.js" as="script">
     
-    <!-- Add Typed.js library -->
-    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-    
     <script src="https://code.iconify.design/1/1.0.7/iconify.min.js"></script>
     <link rel="stylesheet" href="./aos-master/dist/aos.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -119,9 +116,27 @@
       </h1>
       <p class="myDescription" data-aos="fade-up">
         I'm a CS graduate from CSUN,<br>
-        currently working at <span id="job">Sun World Int.</span><br>
-        View my <span id="typed-description"></span>
+        currently working at <span id="job">Sun World International.</span>
       </p>
+      <div class="hero-nav" data-aos="fade-up" role="navigation" aria-label="Page sections">
+        <span class="hero-nav-pill" aria-hidden="true"></span>
+        <a class="is-active" href="#projects">
+          <span class="iconify" data-icon="mdi:layers-outline" aria-hidden="true"></span>
+          Projects
+          <span class="iconify hero-nav-arrow" data-icon="mdi:chevron-right" aria-hidden="true"></span>
+        </a>
+        <a href="#experience">
+          <span class="iconify" data-icon="mdi:briefcase-outline" aria-hidden="true"></span>
+          Experience
+          <span class="iconify hero-nav-arrow" data-icon="mdi:chevron-right" aria-hidden="true"></span>
+        </a>
+        <a href="#contact">
+          <span class="iconify" data-icon="mdi:email-outline" aria-hidden="true"></span>
+          Contact
+          <span class="iconify hero-nav-arrow" data-icon="mdi:chevron-right" aria-hidden="true"></span>
+        </a>
+      </div>
+      <a class="hero-scroll" href="#projects" aria-label="Scroll to projects"></a>
     </header>
 
     <main>
@@ -544,15 +559,5 @@
     </script>
     <script src="scripts/hero-bg.js?v=3"></script>
     <script src="scripts/app.js"></script>
-    
-    <!-- Typed Text Effect in Header -->
-    <script>
-      document.addEventListener('DOMContentLoaded', () => new Typed('#typed-description', {
-        strings: ["projects below!", "experiences below!", "contacts below!"],
-        typeSpeed: 65, backSpeed: 40, backDelay: 2750, startDelay: 500,
-        loop: true, showCursor: true, cursorChar: '|', autoInsertCss: true,
-        smartBackspace: false, contentType: 'html'
-      }));
-    </script>
   </body>
 </html>
